@@ -1,0 +1,114 @@
+body {
+    margin: 0;
+    padding: 32px 16px;
+    background-color: #e9f1ee;
+    color: #1d2b27;
+    font-family: "Trebuchet MS", Verdana, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.wadah {
+    max-width: 680px;
+    margin: 0 auto;
+}
+
+h1 {
+    margin: 0 0 4px 0;
+    font-size: 28px;
+    color: #1f5c43;
+}
+
+.info {
+    margin: 0 0 24px 0;
+    color: #55695f;
+}
+
+.kartu {
+    background-color: #ffffff;
+    border: 1px solid #b9cdc5;
+    border-radius: 6px;
+    padding: 20px 22px;
+    margin-bottom: 18px;
+}
+
+.pertanyaan {
+    margin: 0 0 14px 0;
+    font-weight: bold;
+}
+
+.opsi {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 10px;
+    border-radius: 4px;
+}
+
+.opsi:hover {
+    background-color: #eaf3ef;
+}
+
+.opsi input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+}
+
+.navigasi {
+    display: flex;
+    margin-top: 24px;
+}
+
+.btn {
+    padding: 11px 26px;
+    border: 2px solid #1f5c43;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.btn-prev {
+    background-color: #ffffff;
+    color: #1f5c43;
+}
+
+.btn-prev:hover {
+    background-color: #eaf3ef;
+}
+
+.btn-next,
+.btn-main {
+    background-color: #1f5c43;
+    color: #ffffff;
+}
+
+.btn-next:hover,
+.btn-main:hover {
+    background-color: #174532;
+}
+
+.btn-next {
+    margin-left: auto;
+}   
+
+.jawab-user.benar {
+    color: #1f5c43;
+}
+
+.jawab-user.salah {
+    color: #8f2a22;
+}
+
+.kunci {
+    margin: 6px 0 0 0;
+    color: #1d2b27;
+}
+
+.skor {
+    margin: 28px 0 20px 0;
+    font-size: 26px;
+    font-weight: bold;
+    color: #1f5c43;
+}
