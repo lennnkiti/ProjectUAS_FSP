@@ -1,82 +1,53 @@
 <?php
-    session_start();
-    require_once("soal.php");
-    require_once("jawaban.php");
+session_start();
+require_once("soal.php");
+require_once("jawaban.php");
 
-    $objSoal = new soal();
-    $objJawaban = new jawaban();
+$objSoal = new soal();
+$objJawaban = new jawaban();
 
-    if (!isset($_SESSION['halaman'])) {
-        $_SESSION['halaman'] = $objSoal->getHalamanPertama();
-    }
-    if (!isset($_SESSION['jawaban_user'])) {
-        $_SESSION['jawaban_user'] = array();
-    }
-    if (!isset($_SESSION['hasil'])) {
-        $_SESSION['hasil'] = array();
-    }
+if (!isset($_SESSION['halaman'])) {
+    $_SESSION['halaman'] = $objSoal->getHalamanPertama();
+}
+if (!isset($_SESSION['jawaban_user'])) {
+    $_SESSION['jawaban_user'] = array();
+}
+if (!isset($_SESSION['hasil'])) {
+    $_SESSION['hasil'] = array();
+}
 
-    $halaman = $_SESSION['halaman'];
-    $cek = $objSoal->getSoalByHalaman($halaman);
-    if ($cek->num_rows == 0) {
-        $halaman = $objSoal->getHalamanPertama();
-        $_SESSION['halaman'] = $halaman;
-    }
+$halaman = $_SESSION['halaman'];
+$cek = $objSoal->getSoalByHalaman($halaman);
+if ($cek->num_rows == 0) {
+    $halaman = $objSoal->getHalamanPertama();
+    $_SESSION['halaman'] = $halaman;
+}
 
-    if (isset($_POST['next']) || isset($_POST['prev'])) {
-
-        $res = $objSoal->getSoalByHalaman($halaman);
-        while ($row = $res->fetch_assoc()) {
-            $idsoal = $row['idsoal'];
-            if (isset($_POST['jawaban_' . $idsoal])) {
-                $idjawaban = $_POST['jawaban_' . $idsoal];
-                if (is_numeric($idjawaban)) {
-                    $_SESSION['jawaban_user'][$idsoal] = $idjawaban;
-                    $_SESSION['hasil'][$idsoal] = $objJawaban->cekJawaban($idsoal, $idjawaban);
-                }
-            }
-        }
-
-        if (isset($_POST['next'])) {
-            $berikutnya = $objSoal->getHalamanBerikutnya($halaman);
-            if (is_null($berikutnya)) {
-                header("location: kesimpulan.php");
-                die();
-            }
-            $_SESSION['halaman'] = $berikutnya;
-        } else {
-            $sebelumnya = $objSoal->getHalamanSebelumnya($halaman);
-            if (!is_null($sebelumnya)) {
-                $_SESSION['halaman'] = $sebelumnya;
-            }
-        }
-
-        header("location: index.php");
-        die();
-    }
-
-    $res = $objSoal->getSoalByHalaman($halaman);
-    $sebelumnya = $objSoal->getHalamanSebelumnya($halaman);
+$res = $objSoal->getSoalByHalaman($halaman);
+$sebelumnya = $objSoal->getHalamanSebelumnya($halaman);
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>FSP</title>
     <link rel="stylesheet" href="style.css">
+    <script type="text/javascript" src="https://code.jquery.com/jquery.js"></script>
 </head>
 
 <body>
     <div class="wadah">
-        <?php
+        <div id="area_soal">
+            <?php
             if ($res->num_rows == 0) {
                 echo "<p class='info'>Belum ada soal di database.</p>";
-            }
-            else {
+            } else {
                 echo "<p class='info'>Halaman " . $halaman . "</p>";
-                echo "<form method='POST' action='index.php'>";
+                echo "<form id='frmSoal'>";
+                echo "<div class='daftar-kartu'>";
 
                 while ($row = $res->fetch_assoc()) {
                     $idsoal = $row['idsoal'];
@@ -101,16 +72,45 @@
                     echo "</div>";
                 }
 
+                echo "</div>";
+
                 echo "<div class='navigasi'>";
                 if (!is_null($sebelumnya)) {
-                    echo "<button type='submit' name='prev' class='btn btn-prev'>Previous</button>";
+                    echo "<button type='button' id='btnPrev' class='btn btn-prev'>Previous</button>";
                 }
-                echo "<button type='submit' name='next' class='btn btn-next'>Next</button>";
+                echo "<button type='button' id='btnNext' class='btn btn-next'>Next</button>";
                 echo "</div>";
 
                 echo "</form>";
             }
-        ?>
+            ?>
+        </div>
     </div>
+    <script type="text/javascript">
+        $('body').on('click', '#btnNext', function () {
+            var data = $("#frmSoal").serialize();
+            data = data + "&aksi=next";
+
+            $.post("backend_soal.php", data)
+                .done(function (hasil) {
+                    if (hasil == "KESIMPULAN") {
+                        window.location.href = "kesimpulan.php";
+                    } else {
+                        $("#area_soal").html(hasil);
+                    }
+                });
+        });
+
+        $('body').on('click', '#btnPrev', function () {
+            var data = $("#frmSoal").serialize();
+            data = data + "&aksi=prev";
+
+            $.post("backend_soal.php", data)
+                .done(function (hasil) {
+                    $("#area_soal").html(hasil);
+                });
+        });
+    </script>
 </body>
+
 </html>
