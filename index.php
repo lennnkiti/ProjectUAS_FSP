@@ -88,8 +88,11 @@ $sebelumnya = $objSoal->getHalamanSebelumnya($halaman);
     </div>
     <script type="text/javascript">
         $('body').on('click', '#btnNext', function () {
-            var data = $("#frmSoal").serialize();
-            data = data + "&aksi=next";
+            var data = { aksi: "next" };
+            $.each($("#frmSoal input[type='radio']:checked"), function (i, item) {
+                var nama = $(item).attr("name");
+                data[nama] = $(item).val();
+            });
 
             $.post("backend_soal.php", data)
                 .done(function (hasil) {
@@ -102,8 +105,11 @@ $sebelumnya = $objSoal->getHalamanSebelumnya($halaman);
         });
 
         $('body').on('click', '#btnPrev', function () {
-            var data = $("#frmSoal").serialize();
-            data = data + "&aksi=prev";
+            var data = { aksi: "prev" };
+            $.each($("#frmSoal input[type='radio']:checked"), function (i, item) {
+                var nama = $(item).attr("name");
+                data[nama] = $(item).val();
+            });
 
             $.post("backend_soal.php", data)
                 .done(function (hasil) {
