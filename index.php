@@ -1,7 +1,7 @@
 <?php
 session_start();
-require_once("soal.php");
-require_once("jawaban.php");
+require_once ('soal.php');
+require_once ('jawaban.php');
 
 $objSoal = new soal();
 $objJawaban = new jawaban();
@@ -45,7 +45,7 @@ $sebelumnya = $objSoal->getHalamanSebelumnya($halaman);
             if ($res->num_rows == 0) {
                 echo "<p class='info'>Belum ada soal di database.</p>";
             } else {
-                echo "<p class='info'>Halaman " . $halaman . "</p>";
+                echo "<p class='info'>Halaman " . $halaman . '</p>';
                 echo "<form id='frmSoal'>";
                 echo "<div class='daftar-kartu'>";
 
@@ -53,35 +53,37 @@ $sebelumnya = $objSoal->getHalamanSebelumnya($halaman);
                     $idsoal = $row['idsoal'];
 
                     echo "<div class='kartu'>";
-                    echo "<p class='pertanyaan'>" . $row['nomor'] . ". " . htmlentities($row['pertanyaan']) . "</p>";
+                    echo "<p class='pertanyaan'>" . $row['nomor'] . '. ' . htmlentities($row['pertanyaan']) . '</p>';
 
                     $resJawab = $objJawaban->getJawabanBySoal($idsoal);
                     while ($opsi = $resJawab->fetch_assoc()) {
-                        $checked = "";
+                        $checked = '';
                         if (isset($_SESSION['jawaban_user'][$idsoal])) {
                             if ($_SESSION['jawaban_user'][$idsoal] == $opsi['idjawaban']) {
-                                $checked = "checked";
+                                $checked = 'checked';
                             }
                         }
                         echo "<label class='opsi'>";
-                        echo "<input type='radio' name='jawaban_" . $idsoal . "' value='" . $opsi['idjawaban'] . "' " . $checked . ">";
-                        echo "<span>" . htmlentities($opsi['isi_jawaban']) . "</span>";
-                        echo "</label>";
+                        echo "<input type='radio' name='jawaban_" . $idsoal . "' value='" . $opsi['idjawaban'] . "' " . $checked . '>';
+                        echo '<span>' . htmlentities($opsi['isi_jawaban']) . '</span>';
+                        echo '</label>';
                     }
 
-                    echo "</div>";
+                    echo '</div>';
                 }
 
-                echo "</div>";
+                echo '</div>';
 
                 echo "<div class='navigasi'>";
                 if (!is_null($sebelumnya)) {
                     echo "<button type='button' id='btnPrev' class='btn btn-prev'>Previous</button>";
+                } else {
+                    echo '<div></div>';
                 }
                 echo "<button type='button' id='btnNext' class='btn btn-next'>Next</button>";
-                echo "</div>";
+                echo '</div>';
 
-                echo "</form>";
+                echo '</form>';
             }
             ?>
         </div>

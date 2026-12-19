@@ -1,10 +1,22 @@
+:root {
+    --hijau: #1f5c43;
+    --hijau-tua: #174532;
+    --hijau-muda: #eaf3ef;
+    --latar: #e9f1ee;
+    --putih: #ffffff;
+    --garis: #b9cdc5;
+    --teks: #1d2b27;
+    --info: #55695f;
+    --merah: #8f2a22;
+}
+
 body {
     margin: 0;
     padding: 32px 16px;
-    background-color: #e9f1ee;
-    color: #1d2b27;
+    background-color: var(--latar);
+    color: var(--teks);
     font-family: "Trebuchet MS", Verdana, sans-serif;
-    font-size: 16px;
+    font-size: 1rem;
     line-height: 1.5;
 }
 
@@ -15,18 +27,18 @@ body {
 
 h1 {
     margin: 0 0 4px 0;
-    font-size: 28px;
-    color: #1f5c43;
+    font-size: 2rem;
+    color: var(--hijau);
 }
 
 .info {
     margin: 0 0 24px 0;
-    color: #55695f;
+    color: var(--info);
 }
 
 .kartu {
-    background-color: #ffffff;
-    border: 1px solid #b9cdc5;
+    background-color: var(--putih);
+    border: 1px solid var(--garis);
     border-radius: 6px;
     padding: 20px 22px;
     margin-bottom: 18px;
@@ -46,7 +58,7 @@ h1 {
 }
 
 .opsi:hover {
-    background-color: #eaf3ef;
+    background-color: var(--hijau-muda);
 }
 
 .opsi input {
@@ -58,59 +70,56 @@ h1 {
 .navigasi {
     display: flex;
     margin-top: 24px;
+    justify-content: space-between;
 }
 
 .btn {
     padding: 11px 26px;
-    border: 2px solid #1f5c43;
+    border: 2px solid var(--hijau);
     border-radius: 6px;
-    font-family: inherit;
-    font-size: 16px;
+    font-size: 1rem;
     font-weight: bold;
 }
 
 .btn-prev {
-    background-color: #ffffff;
-    color: #1f5c43;
+    background-color: var(--putih);
+    color: var(--hijau);
 }
 
 .btn-prev:hover {
-    background-color: #eaf3ef;
+    background-color: var(--hijau-muda);
 }
 
 .btn-next,
 .btn-main {
-    background-color: #1f5c43;
-    color: #ffffff;
+    background-color: var(--hijau);
+    color: var(--putih);
 }
 
 .btn-next:hover,
 .btn-main:hover {
-    background-color: #174532;
+    background-color: var(--hijau-tua);
 }
 
-.btn-next {
-    margin-left: auto;
-}
 
 .jawab-user.benar {
-    color: #1f5c43;
+    color: var(--hijau);
 }
 
 .jawab-user.salah {
-    color: #8f2a22;
+    color: var(--merah);
 }
 
 .kunci {
     margin: 6px 0 0 0;
-    color: #1d2b27;
+    color: var(--teks);
 }
 
 .skor {
     margin: 28px 0 20px 0;
-    font-size: 26px;
+    font-size: 2rem;
     font-weight: bold;
-    color: #1f5c43;
+    color: var(--hijau);
 }
 
 .daftar-kartu {
